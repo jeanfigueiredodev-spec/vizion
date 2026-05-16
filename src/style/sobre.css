@@ -1,0 +1,142 @@
+/* ==================== ROOT VARIABLES ==================== */
+:root {
+  --bg: #f5f5f5;
+  /* fundo da página */
+  --card: #003cff46;
+  /* fundo do card/área de texto */
+  --text: #000000;
+  /* texto principal */
+  --muted: #000000;
+  /* texto secundário */
+  --brand: #0004ff56;
+  /* cor principal dos links e destaques */
+  --brand-contrast: #0011ff62;
+  /* hover dos links e botões */
+  --radius: 12px;
+  /* borda arredondada */
+  --container: 1200px;
+  /* largura máxima */
+}
+
+/* ==================== RESET E ESTILOS GLOBAIS ==================== */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+  color: var(--brand-contrast);
+  text-decoration: underline;
+}
+
+/* Container centralizado */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==================== BOTOES ==================== */
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  border: 2px solid var(--card);
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  text-align: center;
+  user-select: none;
+}
+
+.btn:hover,
+.btn:focus {
+  background-color: var(--brand);
+  border-color: var(--brand-contrast);
+  color: #000000;
+  text-decoration: none;
+}
+
+/* ==================== BOTÃO INÍCIO (MESMA COR DO CABEÇALHO) ==================== */
+.btn-inicio {
+  background-color: var(--card);
+  border: 2px solid var(--card);
+  color: var(--text);
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-inicio:hover,
+.btn-inicio:focus {
+  background-color: var(--card);
+  color: #fff;
+  border-color: var(--brand-contrast);
+}
+
+/* ==================== HEADER ==================== */
+header.py-3.bg-dark {
+  background-color: var(--card) !important;
+  box-shadow: 0 2px 8px rgb(0, 4, 255);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header.py-3.bg-dark a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+header.py-3.bg-dark nav a {
+  margin-left: 16px;
+}
+
+
+/* ==================== HEADER COM DESFOQUE ==================== */
+header.py-3.bg-dark {
+  background-color: rgba(0, 60, 255, 0.35) !important;
+  /* semi-transparente */
+  backdrop-filter: blur(8px);
+  /* aplica desfoque no conteúdo atrás */
+  -webkit-backdrop-filter: blur(8px);
+  /* Safari */
+  box-shadow: 0 2px 8px rgb(0, 4, 255);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(6px);
+
+}
+
+/* ==================== BLOCOS DE TEXTO ==================== */
+.muted {
+  color: var(--muted);
+}
+
+blockquote {
+  font-style: italic;
+  padding: 1rem;
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius);
+  background-color: var(--card);
+  color: var(--text);
+}

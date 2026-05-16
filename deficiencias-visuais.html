@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Guia Completo Vizion: Tecnologia Assistiva</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description"
+        content="Guia completo sobre deficiências visuais e as tecnologias assistivas recomendadas." />
+    <link rel="stylesheet" href="src/style/style.css">
+    <link rel="stylesheet" href="src/style/animation.css">
+    <script src="src/js/animation.js" defer></script>
+</head>
+
+<body>
+    <!-- ===== Header ===== -->
+    <header data-animate="fade-in">
+        <div class="container nav">
+            <div class="logo">
+                <span class="logo-dot"></span>
+                <span>VIZION</span>
+            </div>
+            <div class="nav-cta">
+                <a class="btn outline" href="index.html">Início</a>
+            </div>
+        </div>
+    </header>
+
+    <main style="margin-top: 6rem;">
+        <!-- ===== HERO SECTION ===== -->
+        <section class="section" data-animate="fade-in" style="padding-bottom: 2rem;">
+            <div class="container">
+                <div class="card" data-animate="fade-in delay-1">
+                    <h1 style="font-size: clamp(2.5rem, 5vw, 4rem);">Guia Completo sobre Deficiências Visuais e
+                        Tecnologias
+                        Assistivas</h1>
+                    <p class="lead mt-4" data-animate="fade-in delay-2"
+                        style="margin-top: 1.5rem; font-size: 1.1rem; color: var(--text);">
+                        Nesta edição especial, apresentamos uma análise atualizada das tecnologias que tornam a
+                        mobilidade
+                        mais segura e autônoma para pessoas com deficiência visual. Veja como cada sensor atende
+                        necessidades específicas e como diferentes combinações podem gerar bengalas sensoriais
+                        extremamente
+                        avançadas.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+        <section class="section" data-animate="fade-in" style="padding-top: 0;">
+            <div class="container">
+                <div data-animate="fade-in delay-2">
+                    <h2>1. Tipos de Deficiência Visual e Sensores Ideais</h2>
+
+                    <h3>1.1. Baixa Visão</h3>
+                    <p class="muted">Pessoas com baixa visão possuem visão parcial, mas ainda percebem luz, formas e
+                        objetos
+                        maiores.</p>
+                    <div class="card table-container" style="padding: 1rem 2.5rem;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Necessidade</th>
+                                    <th>Sensor Recomendado</th>
+                                    <th>Justificativa</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Detecção precisa à distância</td>
+                                    <td>LiDAR TF-Luna</td>
+                                    <td>Alta precisão.</td>
+                                </tr>
+                                <tr>
+                                    <td>Detecção de objetos grandes</td>
+                                    <td>Ultrassônico HC-SR04</td>
+                                    <td>Bom alcance.</td>
+                                </tr>
+                                <tr>
+                                    <td>Detecção próxima</td>
+                                    <td>Sensor IR Sharp</td>
+                                    <td>Ótimo para curtas distâncias.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>1.2. Deficiência Visual Severa</h3>
+                    <p class="muted">Visão muito limitada, com pouca percepção de claridade ou formas.</p>
+                    <div class="card table-container" style="padding: 1rem 2.5rem;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Necessidade</th>
+                                    <th>Sensor/Componente</th>
+                                    <th>Motivo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Precisão total</td>
+                                    <td>LiDAR + Ultrassônico</td>
+                                    <td>Leitura 360°.</td>
+                                </tr>
+                                <tr>
+                                    <td>Objetos próximos</td>
+                                    <td>Sensor IR GP2Y0A21</td>
+                                    <td>Alta precisão.</td>
+                                </tr>
+                                <tr>
+                                    <td>Buracos e degraus</td>
+                                    <td>Sensor ToF VL53L0X</td>
+                                    <td>Detecta alterações do solo.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>1.3. Cegueira Total</h3>
+                    <p class="muted">Ausência completa de visão. Exige alta precisão.</p>
+                    <div class="card table-container" style="padding: 1rem 2.5rem;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Necessidade</th>
+                                    <th>Peça</th>
+                                    <th>Função</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Navegação precisa</td>
+                                    <td>LiDAR + ToF</td>
+                                    <td>Detecta objetos pequenos.</td>
+                                </tr>
+                                <tr>
+                                    <td>Ambientes externos</td>
+                                    <td>GPS + ESP32</td>
+                                    <td>Geolocalização.</td>
+                                </tr>
+                                <tr>
+                                    <td>Percepção direcional</td>
+                                    <td>Vibração multipontos</td>
+                                    <td>Indica direção.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 style="margin-top: 3rem;">2. Sistemas de Alerta Disponíveis</h2>
+                    <div class="card table-container" style="padding: 1rem 2.5rem;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Alerta</th>
+                                    <th>Descrição</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Vibração</td>
+                                    <td>Retorno tátil silencioso e rápido.</td>
+                                </tr>
+                                <tr>
+                                    <td>Som (Buzzer)</td>
+                                    <td>Ideal para ambientes internos ou silenciosos.</td>
+                                </tr>
+                                <tr>
+                                    <td>Vibração + Som</td>
+                                    <td>Combinação mais completa de segurança.</td>
+                                </tr>
+                                <tr>
+                                    <td>Vibração multipontos</td>
+                                    <td>Indica direção precisa do obstáculo.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 style="margin-top: 3rem;">3. Microcontroladores Compatíveis</h2>
+                    <div class="card table-container" style="padding: 1rem 2.5rem;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Microcontrolador</th>
+                                    <th>Vantagens</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>ESP32</td>
+                                    <td>Bluetooth + Wi-Fi, ideal para GPS e apps.</td>
+                                </tr>
+                                <tr>
+                                    <td>Arduino Nano</td>
+                                    <td>Compacto e econômico.</td>
+                                </tr>
+                                <tr>
+                                    <td>Arduino Pro Mini</td>
+                                    <td>Baixo consumo de energia.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 style="margin-top: 3rem;">4. Estrutura Impressa em 3D (Filamentos Recomendados)</h2>
+                    <p class="muted" style="margin-bottom: 1.5rem;">Com o avanço da impressão 3D, a estrutura da bengala
+                        sensorial pode ser personalizada, leve e de baixo custo. Cada filamento oferece características
+                        específicas que influenciam durabilidade e conforto.</p>
+                    <div class="card table-container" style="padding: 1rem 2.5rem;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Filamento</th>
+                                    <th>Aplicação Ideal</th>
+                                    <th>Vantagens</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>PLA</td>
+                                    <td>Prototipagem e testes</td>
+                                    <td>Barato, fácil de imprimir, porém pouco resistente a impacto e calor.</td>
+                                </tr>
+                                <tr>
+                                    <td>PETG</td>
+                                    <td>Estrutura principal da bengala</td>
+                                    <td>Resistente, flexível na medida certa, boa durabilidade. Melhor custo-benefício.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>ABS</td>
+                                    <td>Versões mais robustas</td>
+                                    <td>Alta resistência, porém exige impressora fechada e libera odores.</td>
+                                </tr>
+                                <tr>
+                                    <td>Nylon</td>
+                                    <td>Ponteira ou atrito</td>
+                                    <td>Muito resistente e durável, porém mais caro.</td>
+                                </tr>
+                                <tr>
+                                    <td>TPU (Flexível)</td>
+                                    <td>Ponteira e empunhadura</td>
+                                    <td>Flexível, excelente absorção de impacto.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 style="margin-top: 3rem;">5. Tamanhos Disponíveis</h2>
+                    <div class="card table-container" style="padding: 1rem 2.5rem;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tamanho</th>
+                                    <th>Indicação</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>125 cm</td>
+                                    <td>Usuários de baixa estatura.</td>
+                                </tr>
+                                <tr>
+                                    <td>135 cm</td>
+                                    <td>Tamanho padrão.</td>
+                                </tr>
+                                <tr>
+                                    <td>140 cm</td>
+                                    <td>Mais alcance.</td>
+                                </tr>
+                                <tr>
+                                    <td>145 cm</td>
+                                    <td>Excelente para caminhada rápida.</td>
+                                </tr>
+                                <tr>
+                                    <td>150 cm</td>
+                                    <td>Maior campo de detecção.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 style="margin-top: 3rem;">Resumo Geral</h2>
+                    <div class="card table-container" style="padding: 1rem 2.5rem;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tipo de Deficiência</th>
+                                    <th>Sensores Recomendados</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Baixa visão</td>
+                                    <td>LiDAR, Ultrassônico, IR</td>
+                                </tr>
+                                <tr>
+                                    <td>Visual severa</td>
+                                    <td>LiDAR + Ultrassônico + IR</td>
+                                </tr>
+                                <tr>
+                                    <td>Cegueira total</td>
+                                    <td>LiDAR + ToF + Ultrassônico + GPS</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- BOTÃO FINAL -->
+                    <div style="text-align: center; margin-top: 4rem; display: flex; justify-content: center;">
+                        <a href="formulario.html" class="btn">Monte a Sua Bengala</a>
+                    </div>
+                </div>
+            </div>
+    </main>
+</body>
+
+</html>

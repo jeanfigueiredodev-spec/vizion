@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Monte Sua Bengala Sensorial</title>
+    <meta name="description"
+        content="Formulário para montar sua bengala sensorial personalizada com tecnologias assistivas.">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="src/style/formulario.css">
+    <script src="src/js/animation.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <h1>Monte Sua Bengala Sensorial</h1>
+
+        <form id="formulario">
+
+            <label for="deficiencia">Tipo de Deficiência Visual:</label>
+            <select id="deficiencia" name="deficiencia">
+                <option disabled selected value="">Selecione...</option>
+                <option value="baixa_visao">Baixa Visão</option>
+                <option value="severa">Deficiência Visual Severa</option>
+                <option value="cegueira_total">Cegueira Total</option>
+            </select>
+
+            <label for="sensores">Sensores:</label>
+            <select id="sensores" name="sensores">
+                <option disabled selected value="">Selecione...</option>
+                <option value="hc_sr04">Sensor Ultrassônico HC-SR04</option>
+                <option value="lidar">Sensor LiDAR (ToF)</option>
+                <option value="ir">Sensor Infravermelho IR</option>
+                <option value="acelerometro">Acelerômetro/Magnetômetro</option>
+            </select>
+
+            <label for="alerta">Sistema de Alerta:</label>
+            <select id="alerta" name="alerta">
+                <option disabled selected value="">Selecione...</option>
+                <option value="vibracao">Vibração</option>
+                <option value="som">Som (Buzzer)</option>
+                <option value="vibracao_som">Vibração e Som</option>
+            </select>
+
+            <label for="mc">Microcontrolador:</label>
+            <select id="mc" name="mc">
+                <option disabled selected value="">Selecione...</option>
+                <option value="esp32">ESP32</option>
+                <option value="arduino_nano">Arduino Nano</option>
+                <option value="arduino_pro_mini">Arduino Pro Mini</option>
+            </select>
+
+            <label for="filamentoEstrutura">Estrutura em 3D:</label>
+            <select id="filamentoEstrutura" name="filamentoEstrutura">
+                <option disabled selected value="">Selecione...</option>
+                <option value="pla">PLA</option>
+                <option value="petg">PETG</option>
+                <option value="abs">ABS</option>
+                <option value="nylon">Nylon</option>
+            </select>
+
+            <label for="filamentoPonteira">Filamento da Ponteira:</label>
+            <select id="filamentoPonteira" name="filamentoPonteira">
+                <option disabled selected value="">Selecione...</option>
+                <option value="tpu">TPU (Flexível)</option>
+                <option value="nylon">Nylon</option>
+                <option value="petg">PETG</option>
+            </select>
+
+            <label for="tamanho">Tamanho da Bengala:</label>
+            <select id="tamanho" name="tamanho">
+                <option disabled selected value="">Selecione...</option>
+                <option value="125">125 cm</option>
+                <option value="135">135 cm</option>
+                <option value="140">140 cm</option>
+                <option value="145">145 cm</option>
+                <option value="150">150 cm</option>
+            </select>
+
+            <button id="gerarBtn" type="button">Monte a Sua</button>
+        </form>
+    </main>
+
+    <script>
+        const def = document.getElementById("deficiencia");
+
+        def.addEventListener("change", function () {
+            let sensores = document.getElementById("sensores");
+            let alerta = document.getElementById("alerta");
+            let mc = document.getElementById("mc");
+            let tamanho = document.getElementById("tamanho");
+            let filamentoEstrutura = document.getElementById("filamentoEstrutura");
+            let filamentoPonteira = document.getElementById("filamentoPonteira");
+
+            if (def.value === "baixa_visao") {
+                sensores.value = "lidar";
+                alerta.value = "som";
+                mc.value = "esp32";
+                tamanho.value = "135";
+
+                filamentoEstrutura.value = "petg";
+                filamentoPonteira.value = "tpu";
+            }
+
+            if (def.value === "severa") {
+                sensores.value = "hc_sr04";
+                alerta.value = "vibracao_som";
+                mc.value = "esp32";
+                tamanho.value = "140";
+
+                filamentoEstrutura.value = "petg";
+                filamentoPonteira.value = "tpu";
+            }
+
+            if (def.value === "cegueira_total") {
+                sensores.value = "lidar";
+                alerta.value = "vibracao";
+                mc.value = "esp32";
+                tamanho.value = "150";
+
+                filamentoEstrutura.value = "petg";
+                filamentoPonteira.value = "tpu";
+            }
+        });
+    </script>
+</body>
+
+</html>
